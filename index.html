@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdennour Broker | Strategic Premium Domain Brokerage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --dark-gray: #2a2a2a;
+            --light-gray: #a0a0a0;
+            --white: #ffffff;
+            --gold: #c5a572;
+            --gold-dark: #9d8359;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .wide-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            border-bottom: 1px solid var(--dark-gray);
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 180px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 96px);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero-divider {
+            width: 120px;
+            height: 2px;
+            background: var(--gold);
+            margin: 30px 0;
+        }
+
+        .hero-subtitle {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--light-gray);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: clamp(20px, 2.5vw, 28px);
+            line-height: 1.5;
+            color: var(--light-gray);
+            margin-bottom: 60px;
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-dark);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--dark-gray);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Section Spacing */
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid var(--dark-gray);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+        }
+
+        /* Authority Section */
+        .authority-layout {
+            display: flex;
+            align-items: center;
+            gap: 100px;
+            max-width: 1100px;
+        }
+
+        .authority-image-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .authority-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            border: 3px solid var(--gold);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .authority-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(10%);
+        }
+
+        .image-accent {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .authority-text {
+            flex: 1;
+        }
+
+        .authority-text .section-title {
+            margin-bottom: 40px;
+        }
+
+        .authority-content {
+            max-width: 100%;
+        }
+
+        .authority-content p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--light-gray);
+            margin-bottom: 30px;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--charcoal);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .service-item h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .service-item p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--light-gray);
+        }
+
+        .service-item::before {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 24px;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            text-align: center;
+        }
+
+        .philosophy-quote {
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.5;
+            font-weight: 300;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .philosophy-text {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--light-gray);
+        }
+
+        .philosophy-text p {
+            margin-bottom: 20px;
+        }
+
+        /* Why Section */
+        .why-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 900px;
+            margin-top: 60px;
+        }
+
+        .why-list li {
+            list-style: none;
+            font-size: 18px;
+            color: var(--light-gray);
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .why-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 12px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--charcoal);
+        }
+
+        .contact-content {
+            max-width: 600px;
+        }
+
+        .contact-intro {
+            font-size: 20px;
+            color: var(--light-gray);
+            margin-bottom: 50px;
+        }
+
+        .contact-email {
+            font-size: 24px;
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 60px;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-email:hover {
+            border-bottom-color: var(--gold);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--light-gray);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--dark-gray);
+            border: 1px solid var(--dark-gray);
+            color: var(--white);
+            padding: 16px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-message {
+            padding: 16px;
+            margin-top: 10px;
+            border-radius: 0;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(197, 165, 114, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid #dc2626;
+            color: #dc2626;
+            display: block;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--light-gray);
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--dark-gray);
+            border: 1px solid var(--dark-gray);
+            color: var(--white);
+            padding: 16px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            padding: 80px 0;
+            text-align: center;
+            border-top: 1px solid var(--dark-gray);
+        }
+
+        .footer-brand {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: var(--light-gray);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-location {
+            font-size: 12px;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container,
+            .wide-container {
+                padding: 0 24px;
+            }
+
+            .hero {
+                padding: 100px 0 120px;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+
+            .services-grid,
+            .why-list {
+                grid-template-columns: 1fr;
+            }
+
+            .authority-layout {
+                flex-direction: column;
+                gap: 50px;
+                align-items: center;
+                text-align: center;
+            }
+
+            .authority-image-wrapper {
+                margin: 0;
+            }
+
+            .authority-text {
+                width: 100%;
+            }
+
+            .authority-content {
+                text-align: left;
+            }
+
+            .image-accent {
+                top: 12px;
+                left: 12px;
+            }
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .authority-layout {
+                gap: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">ABDENNOUR BROKER</div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Digital Assets Define Market Leaders.</h1>
+                <div class="hero-divider"></div>
+                <p class="hero-subtitle">Global | Discreet | Strategic</p>
+                <p>Strategic premium domain brokerage for brands that intend to dominate.</p>
+                <div class="cta-group">
+                    <a href="#contact" class="btn btn-primary">Request Private Consultation</a>
+                    <a href="#contact" class="btn btn-secondary">Discuss an Acquisition</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority Section -->
+    <section class="authority">
+        <div class="container">
+            <div class="authority-layout">
+                <div class="authority-image-wrapper">
+                    <div class="authority-image">
+                        <img src="IMG_1084.PNG" alt="Abdennour Bouzina">
+                    </div>
+                    <div class="image-accent"></div>
+                </div>
+                <div class="authority-text">
+                    <h2 class="section-title">Strategic Domain Advisory for Serious Decision-Makers</h2>
+                    <div class="authority-content">
+                        <p>Abdennour Bouzina is an independent international domain broker specializing in high-value brandable and investment-grade digital assets.</p>
+                        <p>Working with founders, corporate executives, and private investors, he facilitates confidential acquisitions and premium domain sales worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="wide-container">
+            <h2 class="section-title">Advisory & Brokerage Services</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <h3>Premium Domain Divestments</h3>
+                    <p>Confidential representation for premium domain owners seeking qualified buyers.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Strategic Domain Acquisition</h3>
+                    <p>Direct outreach, negotiation, and secure acquisition of high-value digital assets.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Investor-Focused Portfolio Structuring</h3>
+                    <p>Positioning premium domains as long-term digital investments.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Corporate Brand Protection</h3>
+                    <p>Securing strategic domains to strengthen and defend market positioning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy">
+        <div class="container">
+            <h2 class="section-title">Positioning Brands Before They Scale</h2>
+            <div class="philosophy-quote">
+                A powerful domain name is not a marketing expense.<br>
+                It is a strategic market position.
+            </div>
+            <div class="philosophy-text">
+                <p>Abdennour Broker operates on a selective basis, working only with serious buyers and qualified sellers.</p>
+                <p>Discretion and efficiency define every transaction.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section class="why">
+        <div class="container">
+            <h2 class="section-title">Why Work With Abdennour Broker</h2>
+            <ul class="why-list">
+                <li>Direct principal-to-principal communication</li>
+                <li>International outreach network</li>
+                <li>Confidential structured negotiations</li>
+                <li>Corporate-level professionalism</li>
+                <li>Fast, decisive execution</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Engage Directly</h2>
+            <div class="contact-content">
+                <p class="contact-intro">All discussions are handled privately and professionally.</p>
+                <a href="/cdn-cgi/l/email-protection#1179707d7e51707375747f7f7e646373637e7a74633f727e7c" class="contact-email"><span class="__cf_email__" data-cfemail="97fff6fbf8d7f6f5f3f2f9f9f8e2e5f5e5f8fcf2e5b9f4f8fa">[email&#160;protected]</span></a>
+                
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/mkovoeek" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Initiate Discussion</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-brand">Abdennour Broker</div>
+            <div class="footer-tagline">International Premium Domain Brokerage</div>
+            <div class="footer-location">Global Operations</div>
+        </div>
+    </footer>
+
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handler with Formspree
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formMessage = document.getElementById('formMessage');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    formMessage.textContent = 'Thank you for your inquiry. We will be in touch shortly.';
+                    formMessage.className = 'form-message success';
+                    form.reset();
+                } else {
+                    const data = await response.json();
+                    if (data.errors) {
+                        formMessage.textContent = 'Please check your entries and try again.';
+                    } else {
+                        formMessage.textContent = 'An error occurred. Please try again.';
+                    }
+                    formMessage.className = 'form-message error';
+                }
+            } catch (error) {
+                formMessage.textContent = 'An error occurred. Please email us directly.';
+                formMessage.className = 'form-message error';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Initiate Discussion';
+            }
+        });
